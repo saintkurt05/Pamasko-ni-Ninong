@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3b2e">
+<meta name="robots" content="noindex, nofollow">
+<title>Pamasko ni Ninong</title>
+<meta property="og:title" content="May pamasko para sa’yo! 🎁">
+<meta property="og:description" content="Buksan ang link para makita ang sorpresa.">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/shrikhand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/gift.css">
+<script src="/vendor/gsap.min.js" defer></script>
+<script type="module" src="/js/gift.js"></script>
+</head>
+<body>
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button class="sound" id="sound" type="button" aria-pressed="true" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5l11-2v12.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.4" cy="17.5" r="2.9" fill="currentColor"/><circle cx="17.4" cy="15.5" r="2.9" fill="currentColor"/><path class="slash" d="M3 3l18 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <span id="sound-label">Tugtog</span>
+</button>
+
+<main>
+  <p class="loading" id="loading" role="status">Hinahanda ang pamasko…</p>
+
+  <section class="scene" id="scene-error" hidden>
+    <h1 class="sign" id="error-title" tabindex="-1"></h1>
+    <p class="lead" id="error-text"></p>
+    <button class="btn gold" id="retry" type="button">Subukan ulit</button>
+  </section>
+
+  <section class="scene entrance" id="scene-entrance" hidden>
+    <div class="parol-wrap" id="parol"></div>
+    <h1 class="sign big" id="title">Pamasko ni Ninong</h1>
+    <button class="btn gold" id="enter" type="button">Buksan ang pamasko</button>
+    <p class="volume">May tugtog ito. Lakasan ang volume!</p>
+    <div class="pile" id="pile" aria-hidden="true"></div>
+  </section>
+
+  <section class="scene boxscene" id="scene-box" hidden>
+    <h1 class="sign" id="hello" tabindex="-1"></h1>
+    <p class="lead" id="tap-hint" aria-live="polite"></p>
+    <button class="giftbtn" id="gift" type="button">
+      <span class="rays" aria-hidden="true"></span>
+      <span id="gift-art" data-awake="0"></span>
+    </button>
+    <div class="taps" id="taps" aria-hidden="true"><i></i><i></i><i></i></div>
+  </section>
+
+  <section class="scene result" id="scene-result" hidden>
+    <h1 class="sign" id="message" tabindex="-1"></h1>
+
+    <div class="countdown" id="countdown" hidden>
+      <p id="count-label"></p>
+      <div class="clock" role="timer" aria-labelledby="count-label">
+        <div><b id="cd-d">0</b><span>araw</span></div>
+        <div><b id="cd-h">00</b><span>oras</span></div>
+        <div><b id="cd-m">00</b><span>minuto</span></div>
+        <div><b id="cd-s">00</b><span>segundo</span></div>
+      </div>
+    </div>
+    <div class="unlocked" id="unlocked" hidden role="status">
+      <button class="btn gold" id="unlock" type="button">Pasko na! Buksan ang regalo</button>
+    </div>
+
+    <article class="sobre" id="sobre" hidden>
+      <div class="letter" id="letter">
+        <p id="para"></p>
+        <p class="amount"><span id="amount" aria-hidden="true"></span><span class="sr" id="amount-sr"></span></p>
+        <p id="reveal-message"></p>
+        <p class="note" id="note" hidden></p>
+      </div>
+      <div class="pocket"><p id="status" role="status"></p></div>
+    </article>
+
+    <section class="paper" id="details" aria-labelledby="details-title">
+      <h2 id="details-title" tabindex="-1">Saan ipapadala ang pamasko?</h2>
+
+      <form id="form" novalidate>
+        <p id="form-intro"></p>
+        <div class="field"><label for="childName">Pangalan ng inaanak</label>
+          <input id="childName" name="childName" maxlength="80" autocomplete="off" required aria-describedby="childName-err"><p class="err" id="childName-err"></p></div>
+        <div class="field"><label for="guardianName">Pangalan ng magulang o guardian <span>(kung bata pa)</span></label>
+          <input id="guardianName" name="guardianName" maxlength="80" autocomplete="off" aria-describedby="guardianName-err"><p class="err" id="guardianName-err"></p></div>
+        <div class="field"><label for="accountName">Pangalang nakarehistro sa GCash</label>
+          <input id="accountName" name="accountName" maxlength="80" autocomplete="name" required aria-describedby="accountName-err"><p class="err" id="accountName-err"></p></div>
+        <div class="field"><label for="mobile">GCash mobile number</label>
+          <input id="mobile" name="mobile" type="tel" inputmode="tel" maxlength="20" autocomplete="tel-national" placeholder="0917 123 4567" required aria-describedby="mobile-err"><p class="err" id="mobile-err"></p></div>
+        <p class="safety">Hindi kailangan dito ang MPIN, OTP, o password. Huwag itong ibigay kahit kanino.</p>
+        <button class="btn red" type="submit">Suriin ang details</button>
+      </form>
+
+      <div id="review" hidden>
+        <p>Tama ba ang lahat? Hindi na ito mababago dito kapag naipadala na.</p>
+        <dl id="review-list"></dl>
+        <p class="err" id="submit-err" role="alert"></p>
+        <button class="btn red" id="confirm" type="button">Tama, ipadala ang details</button>
+        <button class="btn plain" id="edit" type="button">Baguhin</button>
+        <p class="privacy" id="privacy"></p>
+      </div>
+
+      <div id="saved" hidden>
+        <p id="saved-text"></p>
+        <p class="privacy" id="saved-help"></p>
+      </div>
+    </section>
+  </section>
+</main>
+<noscript><p class="loading">Kailangan ng JavaScript para mabuksan ang pamasko.</p></noscript>
+</body>
+</html>

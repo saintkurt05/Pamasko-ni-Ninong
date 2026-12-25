@@ -1,0 +1,43 @@
+@font-face { font-family: Shrikhand; src: url(/fonts/shrikhand-latin-400-normal.woff2) format('woff2'); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F; }
+@font-face { font-family: Shrikhand; src: url(/fonts/shrikhand-latin-ext-400-normal.woff2) format('woff2'); font-display: swap; unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: 'Baloo 2'; font-weight: 500; src: url(/fonts/baloo-2-latin-500-normal.woff2) format('woff2'); font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Baloo 2'; font-weight: 700; src: url(/fonts/baloo-2-latin-700-normal.woff2) format('woff2'); font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Baloo 2'; font-weight: 800; src: url(/fonts/baloo-2-latin-800-normal.woff2) format('woff2'); font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Baloo 2'; font-weight: 500; src: url(/fonts/baloo-2-latin-ext-500-normal.woff2) format('woff2'); font-display: swap; unicode-range: U+0100-024F, U+20A0-20C0; }
+@font-face { font-family: 'Baloo 2'; font-weight: 700; src: url(/fonts/baloo-2-latin-ext-700-normal.woff2) format('woff2'); font-display: swap; unicode-range: U+0100-024F, U+20A0-20C0; }
+@font-face { font-family: 'Baloo 2'; font-weight: 800; src: url(/fonts/baloo-2-latin-ext-800-normal.woff2) format('woff2'); font-display: swap; unicode-range: U+0100-024F, U+20A0-20C0; }
+
+:root {
+  --night: #0b3b2e; --night-deep: #062219; --pine: #146b4a;
+  --red: #c0202d; --red-dark: #8d1420; --gold: #f2b632; --gold-dark: #b97a10;
+  --cream: #fff3d9; --cream-dark: #ecd3a0; --ink: #24312a; --muted: #56645b;
+  --body: 'Baloo 2', system-ui, sans-serif; --sign: Shrikhand, 'Baloo 2', serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 500 1.0625rem/1.45 var(--body); color: var(--ink); }
+h1, h2, p, dl, dd { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+[tabindex='-1']:focus { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.btn { min-height: 52px; padding: 10px 24px; border: 0; border-radius: 14px; font-weight: 800; font-size: 1.125rem; line-height: 1.2; transition: box-shadow .1s; }
+.btn.gold { background: var(--gold); color: #3a1512; box-shadow: 0 5px 0 var(--gold-dark); }
+.btn.red { background: var(--red); color: #fff; box-shadow: 0 5px 0 var(--red-dark); }
+.btn.gold:active, .btn.red:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--red-dark); }
+.btn.plain { background: none; color: var(--red-dark); text-decoration: underline; text-underline-offset: 4px; }
+.btn:disabled { opacity: .6; cursor: default; }
+
+.field { display: grid; gap: 4px; }
+.field label { font-weight: 700; }
+.field label span { font-weight: 500; color: var(--muted); }
+.field input, .field textarea { width: 100%; min-height: 50px; padding: 10px 14px; border: 2px solid #b9a67c; border-radius: 10px; background: #fff; font-size: 1.0625rem; }
+.field input::placeholder { color: #7d857f; }
+.field input:focus, .field textarea:focus { border-color: var(--pine); outline: 3px solid #146b4a55; outline-offset: 0; }
+.field [aria-invalid='true'] { border-color: var(--red); }
+.err { color: #a31522; font-weight: 700; font-size: .975rem; }
+.err:empty { display: none; }

@@ -1,0 +1,11 @@
+# Copy this file to .dev.vars for local use. Never commit .dev.vars.
+# For the live site, use `npx wrangler secret put <NAME>` instead.
+
+# Protects the admin page. Must be at least 12 characters, or the whole API
+# (gift links included) answers with a "Setup is not finished" error.
+ADMIN_PASSWORD="replace-with-12-or-more-characters"
+
+# Encrypts gift links and GCash details. Must be 32 random bytes in base64:
+#   openssl rand -base64 32
+# Never change it once you have real data. The old data cannot be read without it.
+DATA_KEY="replace-with-output-of-openssl-rand-base64-32"

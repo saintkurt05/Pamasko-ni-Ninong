@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Secrets: never commit these
+.dev.vars*
+.env*
+!.dev.vars.example
+!.env.example
+
+# Local Wrangler state, including the local database
+.wrangler/
+.cloudflare/
+
+# Databases, exports and backups
+*.sqlite*
+*.db
+*.db-*
+*.bak
+*.csv
+backup*/
+backups/
+dump*.sql
+export*.sql
+
+# Logs and system files
+*.log
+.DS_Store

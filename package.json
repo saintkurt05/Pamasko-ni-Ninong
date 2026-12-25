@@ -1,0 +1,16 @@
+{
+  "name": "pamasko-ni-ninong",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Christmas gift tracker for ninongs and ninangs, with a private gift link for each inaanak.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:local": "wrangler d1 migrations apply pamasko-db --local",
+    "db:remote": "wrangler d1 migrations apply pamasko-db --remote",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

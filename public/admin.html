@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3b2e">
+<meta name="robots" content="noindex, nofollow">
+<title>Pamasko dashboard</title>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/admin.css">
+<script type="module" src="/js/admin.js"></script>
+</head>
+<body>
+<main id="login" class="login" hidden>
+  <form id="login-form">
+    <img src="/assets/icon.svg" alt="" width="64" height="64">
+    <h1>Pamasko dashboard</h1>
+    <input type="text" name="username" value="admin" autocomplete="username" hidden>
+    <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required aria-describedby="login-err"></div>
+    <p class="err" id="login-err" role="alert"></p>
+    <button class="btn red">Log in</button>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <h1>Pamasko dashboard</h1>
+    <button type="button" class="link light" id="logout">Log out</button>
+  </header>
+  <main>
+    <section class="summary" aria-label="Totals">
+      <p class="release" id="release"></p>
+      <dl>
+        <div><dt>Still to send</dt><dd id="sum-pending"></dd></div>
+        <div><dt>Sent</dt><dd id="sum-sent"></dd></div>
+      </dl>
+      <button class="btn gold" type="button" id="open-settings">Change date and messages</button>
+    </section>
+
+    <section aria-labelledby="list-title">
+      <div class="listhead"><h2 id="list-title">Mga inaanak</h2><button class="btn red" type="button" id="add">Add inaanak</button></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter by status"></div>
+      <ul id="list"></ul>
+      <p class="empty" id="empty" hidden></p>
+    </section>
+
+    <section class="cleanup" id="cleanup" hidden>
+      <h2>Clean up after gifting</h2>
+      <p>Delete the names and GCash numbers of everyone marked as sent. The list still shows who received a gift and how much.</p>
+      <button class="btn outline" type="button" id="purge">Delete details of sent gifts</button>
+    </section>
+  </main>
+</div>
+
+<dialog id="edit-dialog" aria-labelledby="edit-title">
+  <form id="edit-form" novalidate>
+    <h2 id="edit-title"></h2>
+    <div class="field"><label for="r-name">Name of inaanak</label><input id="r-name" maxlength="60" autocomplete="off" aria-describedby="r-name-err"><p class="err" id="r-name-err"></p></div>
+    <div class="field"><label for="r-amount">Pamasko amount in pesos</label><input id="r-amount" inputmode="decimal" autocomplete="off" placeholder="500" aria-describedby="r-amount-err"><p class="err" id="r-amount-err"></p></div>
+    <div class="field"><label for="r-note">Personal note <span>(optional, shown on Christmas)</span></label><textarea id="r-note" rows="3" maxlength="300"></textarea></div>
+    <p class="err" id="edit-err" role="alert"></p>
+    <div class="actions"><button class="btn red">Save</button><button class="btn plain" type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+  <form id="settings-form">
+    <h2 id="settings-title">Date and messages</h2>
+    <div class="field"><label for="s-release">Release date and time <span>(Philippine time)</span></label><input id="s-release" type="datetime-local" required></div>
+    <div class="field"><label for="s-giver">Your name on the site</label><input id="s-giver" maxlength="40" required aria-describedby="s-giver-help"><p class="help" id="s-giver-help">For example Ninong, Ninang, or Ninong Jun.</p></div>
+    <div class="field"><label for="s-message">Message when the box opens</label><textarea id="s-message" rows="3" maxlength="300" required></textarea></div>
+    <div class="field"><label for="s-reveal">Christmas message with the amount</label><textarea id="s-reveal" rows="4" maxlength="500" required></textarea></div>
+    <p class="help">Type {name} for the inaanak’s name and {giver} for your name.</p>
+    <p class="err" id="settings-err" role="alert"></p>
+    <div class="actions"><button class="btn red">Save</button><button class="btn plain" type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="info-dialog" aria-labelledby="info-title">
+  <h2 id="info-title"></h2>
+  <dl id="info-list"></dl>
+  <div class="actions"><button class="btn red" type="button" id="copy-number">Copy GCash number</button><button class="btn plain" type="button" data-close>Close</button></div>
+</dialog>
+
+<dialog id="ask-dialog" aria-labelledby="ask-title">
+  <h2 id="ask-title"></h2>
+  <p id="ask-text"></p>
+  <div class="actions"><button class="btn red" type="button" id="ask-yes"></button><button class="btn plain" type="button" data-close>Cancel</button></div>
+</dialog>
+
+<p id="toast" role="status"></p>
+</body>
+</html>
