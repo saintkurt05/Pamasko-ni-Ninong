@@ -109,6 +109,9 @@ src/crypto.js   Encryption and hashing
 wrangler.jsonc  Cloudflare configuration
 ```
 
-## Credits
+## License
 
-GSAP is included under its own [standard license](https://gsap.com/standard-license). The fonts are [Baloo 2](https://fonts.google.com/specimen/Baloo+2) and [Shrikhand](https://fonts.google.com/specimen/Shrikhand).
+The code in this project is available under the [MIT License](LICENSE). These bundled files are not covered by it and keep their own licenses:
+
+- **GSAP** (`public/vendor/`): [GSAP standard license](https://gsap.com/standard-license)
+- **Baloo 2 and Shrikhand fonts** (`public/fonts/`): SIL Open Font License, from Google Fonts ([Baloo 2](https://fonts.google.com/specimen/Baloo+2), [Shrikhand](https://fonts.google.com/specimen/Shrikhand))

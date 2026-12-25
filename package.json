@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "A Christmas gift tracker for ninongs and ninangs, with a private gift link for each inaanak.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
